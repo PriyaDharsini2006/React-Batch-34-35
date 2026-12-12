@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>React</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+    <div id="root">
+       <!-- <p>Hello React</p> -->
+    </div>
+    <script>
+        const heading=React.createElement("h1",null,"Hello");  //Create a new HTML element in dynamic way using React
+        const root=ReactDOM.createRoot(document.getElementById("root")); //Select the root element using ReactDOM
+        root.render(heading);  //Add the newly created element to the root element(DOM) using ReactDOM
+    </script>
+
+
+<!-- The reason is that root.render() replaces the existing contents managed by React inside the root container with the UI you provide.so  -->
+<!-- <p>not printed</p> -->
+
+</body>
+</html>
