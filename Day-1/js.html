@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>React</title>
+    <title>Javascript</title>
 </head>
 <body>
     <div id="root">
-        <p>Hello React</p>
+        <h1>Javascript</h1>
     </div>
     <script>
-
-        const root=document.getElementById("root");   //Select the root element using JavaScript
-        const heading=document.createElement("h1");   //Create a new HTML element in dynamic way
-        heading.textContent="Hello ";                 //Add text content to the newly created element
-        root.appendChild(heading);                     //Add the newly created element to the root element(DOM)
+        const root = document.getElementById('root'); // Get the root element
+        const heading=document.createElement('h1');  // Create a new h1 element in dynamic way
+        heading.textContent='Hello World';          //add new text to the h1 element
+        root.appendChild(heading);    //add the newly created h1 element to the root element(DOM)
     </script>
 </body>
 </html>

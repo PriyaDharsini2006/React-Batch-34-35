@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>React</title>
+    <script crossorigin src="./react.development.js"></script>
+    <script crossorigin src="./react-dom.development.js"></script>
+</head>
+<body>
+    <div id="root">
+        <!-- <p>React</p> -->
+    </div>
+
+    <script>
+        const heading=React.createElement("h1",null,"Hello World"); //create a new h1 element in dynamic way
+        const root=ReactDOM.createRoot(document.getElementById('root'));//select the root element from the ReactDOM
+        root.render(heading); //add the newly created h1 element to the root element(DOM) using ReactDOM
+    </script>
+
+</body>
+</html>

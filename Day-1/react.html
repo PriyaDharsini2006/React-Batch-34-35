@@ -7,17 +7,14 @@
 </head>
 <body>
     <div id="root">
-       <!-- <p>Hello React</p> -->
+        <!-- <p>React</p> -->
     </div>
+
     <script>
-        const heading=React.createElement("h1",null,"Hello");  //Create a new HTML element in dynamic way using React
-        const root=ReactDOM.createRoot(document.getElementById("root")); //Select the root element using ReactDOM
-        root.render(heading);  //Add the newly created element to the root element(DOM) using ReactDOM
+        const heading=React.createElement("h1",null,"Hello World"); //create a new h1 element in dynamic way
+        const root=ReactDOM.createRoot(document.getElementById('root'));//select the root element from the ReactDOM
+        root.render(heading); //add the newly created h1 element to the root element(DOM) using ReactDOM
     </script>
-
-
-<!-- The reason is that root.render() replaces the existing contents managed by React inside the root container with the UI you provide.so  -->
-<!-- <p>not printed</p> -->
 
 </body>
 </html>
