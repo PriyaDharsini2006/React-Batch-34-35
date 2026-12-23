@@ -1,4 +1,10 @@
-export const Pp=()=>{
+import { v4 as uuidv4 } from 'uuid';
+
+
+export const Pp=(props)=>{
+
+  console.log(props) //we will get object and can access through props
+  // console.log(price)
     return (
       <div>
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
@@ -6,12 +12,12 @@ export const Pp=()=>{
           <a href="#">
             <img
               className="mx-auto h-full dark:hidden"
-              src="./assets/4b5691eba039e49620b4b21a.svg"
+              src={props.product_img}
               alt=""
             />
             <img
               className="mx-auto hidden h-full dark:block"
-              src="./assets/ff8efe0987e03c4a445cfd2a.svg"
+              src={props.product_img}
               alt=""
             />
           </a>
@@ -20,7 +26,7 @@ export const Pp=()=>{
           <div className="mb-4 flex items-center justify-between gap-4">
             <span className="me-2 rounded bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-800 dark:bg-primary-900 dark:text-primary-300">
               {" "}
-              Up to 35% off{" "}
+              Up to {props.offer}% off{" "}
             </span>
             <div className="flex items-center justify-end gap-1">
               <button
@@ -96,7 +102,7 @@ export const Pp=()=>{
             href="#"
             className="text-lg font-semibold leading-tight text-gray-900 hover:underline dark:text-white"
           >
-            Apple iMac 27", 1TB HDD, Retina 5K Display, M3 Max
+            {props.product_name}
           </a>
           <div className="mt-2 flex items-center gap-2">
             <div className="flex items-center">
@@ -147,10 +153,10 @@ export const Pp=()=>{
               </svg>
             </div>
             <p className="text-sm font-medium text-gray-900 dark:text-white">
-              5.0
+              {props.rating}
             </p>
             <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
-              (455)
+              ({props.rating_count})
             </p>
           </div>
           <ul className="mt-2 flex items-center gap-4">
@@ -196,7 +202,7 @@ export const Pp=()=>{
           </ul>
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="text-2xl font-extrabold leading-tight text-gray-900 dark:text-white">
-              $1,699
+              ${props.price}
             </p>
             <button
               type="button"
@@ -229,10 +235,37 @@ export const Pp=()=>{
 }
 
 
+export const ProductData = [
+  {
+    offer: 30,
+    price: 100,
+    product_img: "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg",
+    product_name: "Apple",
+    rating: 4,
+    rating_count: 449
+  },
+  {
+    offer: 40,
+    price: 200,
+    product_img: "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg",
+    product_name: "Banana",
+    rating: 4,
+    rating_count: 449
+  },
+  {
+    offer: 30,
+    price: 459,
+    product_img: "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg",
+    product_name: "Orange",
+    rating: 4,
+    rating_count: 365
+  },
+];
+
+
 export const Products=()=>{
     return (
         <div>
-           <pp/>
           <section className="bg-gray-50 py-8 antialiased dark:bg-gray-900 md:py-12">
   <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
     {/* Heading & Filters */}
@@ -466,14 +499,28 @@ export const Products=()=>{
       </div>
     </div>
     <div className="mb-4 grid gap-4 sm:grid-cols-2 md:mb-8 lg:grid-cols-3 xl:grid-cols-4">
-      <Pp/>
-      <Pp/>
-      <Pp/>
-      <Pp/>
-      <Pp/>
-      <Pp/>
-      <Pp/>
-      <Pp/>
+
+      {/* <Pp product_name={"Apple"} price={100} offer={30}  rating={4} rating_count={449} product_img={"https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg"}/>
+      <Pp product_name={"Banana"} price={200} offer={30}  rating={4} rating_count={240} product_img={"https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg"}/>
+      <Pp product_name={"Orange"} price={300} offer={30}  rating={4} rating_count={567} product_img={"https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/NI_CATALOG/IMAGES/CIW/2026/7/11/0fba8286-3833-44c7-bf64-694e4540bcd5_NKTOFKW1YQ_1.jpg"}/> */}
+
+
+
+
+    {
+        ProductData.map((items,index)=>{
+          console.log(uuidv4())
+          return (
+            // <div key={index}>
+            <div key={uuidv4()}>
+              <Pp product_name={items.product_name} offer={items.offer} rating={items.rating} rating_count={items.rating_count} price={items.price} product_img={items.product_img}/>  
+            </div>
+          )
+        })
+      }
+
+
+
     </div>
     <div className="w-full text-center">
       <button
@@ -1932,4 +1979,21 @@ export const Products=()=>{
         </div>
     )
 }
+
+
+// //static function
+// const add=()=>{
+//   console.log("add")
+// }
+
+// add();
+
+
+// //Dynamic function
+// const add1=(a,b)=>{
+//   console.log(a+b)
+// }
+
+// add1(10,20);
+
 
